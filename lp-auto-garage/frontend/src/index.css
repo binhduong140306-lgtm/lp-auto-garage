@@ -1,0 +1,32 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html, body, #root {
+  height: 100%;
+  margin: 0;
+  font-family: "Manrope", sans-serif;
+}
+
+/* Thanh cuộn mảnh, mượt, tự đổi màu theo theme sáng/tối */
+.lp-scroll::-webkit-scrollbar { width: 9px; height: 9px; }
+.lp-scroll::-webkit-scrollbar-track { background: transparent; }
+.lp-scroll::-webkit-scrollbar-thumb {
+  background: var(--scroll-thumb, #525252);
+  border-radius: 999px;
+  border: 2px solid var(--scroll-track, #0a0a0a);
+}
+.lp-scroll { scrollbar-width: thin; }
+
+/* Hiệu ứng chuyển trang mượt khi đổi mục trong sidebar */
+@keyframes lpFadeSlide {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.lp-page-enter { animation: lpFadeSlide 0.32s cubic-bezier(0.22,1,0.36,1) both; }
+
+@media (prefers-reduced-motion: reduce) {
+  .lp-page-enter { animation: none; }
+}
+
+* { scroll-behavior: smooth; }
